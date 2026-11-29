@@ -82,7 +82,8 @@ py -m pipx install ytrag</code></pre>
     <li><h3>Start it</h3>
       <p>In that folder, click the address bar of the Explorer window, type <code>cmd</code> and press Enter. A terminal opens in the right place. Start the desktop version with:</p>
       <pre><code>py ytrag_gui_v3.py</code></pre>
-      <p class="small">That opens the desktop app. For the browser version, run <code>py ytrag_web.py</code> instead. Your browser opens at <code>http://127.0.0.1:8765</code>; keep the terminal open while you use it.</p></li>
+      <p class="small">That opens the desktop app. For the browser version, run <code>py ytrag_web.py</code> instead. Your browser opens at <code>http://127.0.0.1:8765</code>; keep the terminal open while you use it.</p>
+      <p class="small"><code>127.0.0.1</code> always means “this computer”, so the address is the same for everyone and opens the copy running on your own PC. It can't be reached from the internet or from other devices. If port 8765 is busy, the app uses the next free one and shows the address in the terminal.</p></li>
     <li><h3>Try it without YouTube first</h3>
       <p>Tick <b>Simulation mode</b>, or start with <code>--simulate</code>, to see a full run on a fake channel in a few seconds. Then untick it, paste a channel link and press <b>Start</b>.</p></li>
   </ol>
