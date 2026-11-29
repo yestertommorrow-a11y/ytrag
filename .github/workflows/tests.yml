@@ -1,0 +1,56 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python:
+    name: Python tests (${{ matrix.os }}, ${{ matrix.ytrag }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        # "real": the real ytrag pipeline with only YouTube faked; "imitation": no ytrag installed
+        ytrag: [real, imitation]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ytrag
+        if: matrix.ytrag == 'real'
+        run: python -m pip install "ytrag>=2.3,<3"
+      - name: Logic tests
+        shell: bash
+        run: |
+          if [ "${{ matrix.ytrag }}" = "real" ]; then export YTRAG_TEST_PYTHON="$(python -c 'import sys; print(sys.executable)')"; fi
+          python -m unittest tests.test_core -v
+      - name: Desktop app tests (Linux, virtual screen)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a python tests/test_gui_tk.py
+      - name: Desktop app tests (Windows)
+        if: runner.os == 'Windows'
+        run: python tests/test_gui_tk.py
+
+  browser:
+    name: Browser app tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "ytrag>=2.3,<3"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save playwright@1.48.2
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/test_web.mjs
+        env:
+          PYTHON: python
