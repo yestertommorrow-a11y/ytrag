@@ -35,6 +35,39 @@ jobs:
       - name: Desktop app tests (Windows)
         if: always() && runner.os == 'Windows'
         run: python tests/test_gui_tk.py
+      - name: Windows double-click launchers
+        if: always() && runner.os == 'Windows' && matrix.ytrag == 'imitation'
+        shell: pwsh
+        env:
+          YTRAG_NO_PAUSE: "1"
+        run: |
+          # 1. The installer: installs pipx + ytrag. PATH in this step is NOT updated,
+          #    like a program started from Explorer right after installing.
+          cmd /c Install-or-update-ytrag.bat
+          if ($LASTEXITCODE) { throw "installer failed" }
+          $cmd = python -c "import ytrag_core as c; print(c.resolve_command())"
+          Write-Host "ytrag command: $cmd"
+          if ($cmd -notmatch 'ytrag') { throw "app can't find ytrag after the installer ran" }
+
+          # 2. Desktop launcher: the window must start and keep running (no console).
+          cmd /c Start-ytrag-desktop.bat --simulate
+          Start-Sleep -Seconds 8
+          $gui = Get-Process pythonw -ErrorAction SilentlyContinue
+          if (-not $gui) { throw "desktop app did not stay open" }
+          $gui | Stop-Process -Force
+
+          # 3. Browser launcher: the helper must answer on 127.0.0.1.
+          $p = Start-Process cmd.exe -ArgumentList '/c','Start-ytrag-browser.bat','--no-browser','--simulate','--port','18999' -PassThru -WindowStyle Hidden
+          $ok = $false
+          for ($i = 0; $i -lt 40 -and -not $ok; $i++) {
+            try {
+              $r = Invoke-WebRequest http://127.0.0.1:18999/ -UseBasicParsing -TimeoutSec 2
+              $ok = ($r.StatusCode -eq 200 -and $r.Content -match 'ytrag Web GUI')
+            } catch { Start-Sleep -Seconds 1 }
+          }
+          taskkill /F /T /PID $p.Id | Out-Null
+          if (-not $ok) { throw "browser app did not start" }
+          Write-Host "All three launchers work."
 
   browser:
     name: Browser app tests

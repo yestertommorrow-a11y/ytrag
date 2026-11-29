@@ -67,25 +67,22 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
   </div>
   <p class="small">Free and open source (MIT). Runs on Windows, macOS and Linux with Python 3.10 or newer.</p>
 
-  <div class="note">The app runs on your computer, not on this website. A web page can't download from YouTube or save files to your drive, so you start the app once with Python, as shown below.</div>
+  <div class="note">The app runs on your computer, not on this website. A web page can't download from YouTube or save files to your drive, so you install it once and then start it by double-clicking, as shown below.</div>
 
   <h2>Set up</h2>
   <ol class="steps">
-    <li><h3>Install Python and ytrag</h3>
-      <p>Install Python from <a href="https://www.python.org/downloads/">python.org</a> (on Windows, tick “Add python.exe to PATH”). Then open a terminal (Windows: Command Prompt) and run:</p>
-      <pre><code>py -m pip install --user pipx
-py -m pipx ensurepath
-py -m pipx install ytrag</code></pre>
-      <p class="small">Then close the terminal, so the next one you open can find ytrag. On macOS or Linux use <code>python3</code> instead of <code>py</code>.</p></li>
+    <li><h3>Install Python</h3>
+      <p>Install Python from <a href="https://www.python.org/downloads/">python.org</a>. During setup, tick <b>“Add python.exe to PATH”</b>.</p></li>
     <li><h3>Download this app</h3>
-      <p>Click <b>Download (ZIP)</b> above and unzip it, for example into your Documents folder. Open the unzipped folders until you see <code>ytrag_gui_v3.py</code> (Windows often makes a <code>ytrag-main</code> folder inside another one).</p></li>
-    <li><h3>Start it</h3>
-      <p>In that folder, click the address bar of the Explorer window, type <code>cmd</code> and press Enter. A terminal opens in the right place. Start the desktop version with:</p>
-      <pre><code>py ytrag_gui_v3.py</code></pre>
-      <p class="small">That opens the desktop app. For the browser version, run <code>py ytrag_web.py</code> instead. Your browser opens at <code>http://127.0.0.1:8765</code>; keep the terminal open while you use it.</p>
-      <p class="small"><code>127.0.0.1</code> always means “this computer”, so the address is the same for everyone and opens the copy running on your own PC. It can't be reached from the internet or from other devices. If port 8765 is busy, the app uses the next free one and shows the address in the terminal.</p></li>
+      <p>Click <b>Download (ZIP)</b> above. Before unzipping, right-click the ZIP, choose <b>Properties</b>, tick <b>Unblock</b> and click OK; otherwise Windows asks “Do you want to run this file?” every time (click <b>Run</b> if it does). Then unzip it, for example into your Documents folder, and open the folders until you see the <code>.bat</code> files (Windows often makes a <code>ytrag-main</code> folder inside another one).</p></li>
+    <li><h3>Install ytrag</h3>
+      <p>Double-click <b><code>Install-or-update-ytrag.bat</code></b>. A window shows the progress and says <b>Done</b> when finished. Run it again any time to update ytrag.</p></li>
+    <li><h3>Start the app</h3>
+      <p>Double-click <b><code>Start-ytrag-desktop.bat</code></b> for the desktop app, or <b><code>Start-ytrag-browser.bat</code></b> for the browser version.</p>
+      <p class="small">The browser version opens your browser at <code>http://127.0.0.1:8765</code> and keeps a small window open: that window is the helper that runs ytrag, so leave it open while you use the page and close it to stop. <code>127.0.0.1</code> always means “this computer”, so the address is the same for everyone and opens the copy running on your own PC. It can't be reached from the internet or from other devices. If port 8765 is busy, the next free one is used and shown in that window.</p>
+      <p class="small">macOS or Linux: run <code>python3 -m pip install --user pipx</code>, <code>python3 -m pipx install ytrag</code>, then <code>python3 ytrag_gui_v3.py</code> or <code>python3 ytrag_web.py</code> in the folder.</p></li>
     <li><h3>Try it without YouTube first</h3>
-      <p>Tick <b>Simulation mode</b>, or start with <code>--simulate</code>, to see a full run on a fake channel in a few seconds. Then untick it, paste a channel link and press <b>Start</b>.</p></li>
+      <p>Tick <b>Simulation mode</b> to see a full run on a fake channel in a few seconds. Then untick it, paste a channel link and press <b>Start</b>.</p></li>
   </ol>
 
   <h2>What you get</h2>
