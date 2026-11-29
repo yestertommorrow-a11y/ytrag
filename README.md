@@ -3,6 +3,8 @@
 [![tests](https://github.com/yestertommorrow-a11y/ytrag/actions/workflows/tests.yml/badge.svg)](https://github.com/yestertommorrow-a11y/ytrag/actions/workflows/tests.yml)
 
 Two front ends for [ytrag](https://pypi.org/project/ytrag/) (YouTube transcripts to RAG-ready volumes).
+Website with setup steps: https://yestertommorrow-a11y.github.io/ytrag/
+
 This repository holds the GUIs only. ytrag itself is a separate project by its own author and is
 installed with pipx.
 Both save the output to a folder **you choose on your own drive** and share the same logic (`ytrag_core.py`).
