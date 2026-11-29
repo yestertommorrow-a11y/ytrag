@@ -30,10 +30,10 @@ jobs:
           if [ "${{ matrix.ytrag }}" = "real" ]; then export YTRAG_TEST_PYTHON="$(python -c 'import sys; print(sys.executable)')"; fi
           python -m unittest tests.test_core -v
       - name: Desktop app tests (Linux, virtual screen)
-        if: runner.os == 'Linux'
+        if: always() && runner.os == 'Linux'
         run: xvfb-run -a python tests/test_gui_tk.py
       - name: Desktop app tests (Windows)
-        if: runner.os == 'Windows'
+        if: always() && runner.os == 'Windows'
         run: python tests/test_gui_tk.py
 
   browser:
@@ -49,7 +49,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: npm install --no-save playwright@1.48.2
+      - run: npm install --no-save playwright@1.63.0
       - run: npx playwright install --with-deps chromium
       - run: node tests/test_web.mjs
         env:
