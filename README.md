@@ -133,3 +133,8 @@ node tests/test_web.mjs
 - The second drives the desktop app: it types into the boxes and presses the buttons.
   On Windows, run it with `py` and leave out `xvfb-run -a`.
 - The third drives the browser app with Playwright.
+
+## License
+
+MIT, see [LICENSE](LICENSE). This covers the GUI code in this repository only; ytrag itself
+has its own license from its author.
