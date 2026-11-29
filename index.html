@@ -81,6 +81,8 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
       <p>Double-click <b><code>Start-ytrag-desktop.bat</code></b> for the desktop app, or <b><code>Start-ytrag-browser.bat</code></b> for the browser version.</p>
       <p class="small">The browser version opens your browser at <code>http://127.0.0.1:8765</code> and keeps a small window open: that window is the helper that runs ytrag, so leave it open while you use the page and close it to stop. <code>127.0.0.1</code> always means “this computer”, so the address is the same for everyone and opens the copy running on your own PC. It can't be reached from the internet or from other devices. If port 8765 is busy, the next free one is used and shown in that window.</p>
       <p class="small">macOS or Linux: run <code>python3 -m pip install --user pipx</code>, <code>python3 -m pipx install ytrag</code>, then <code>python3 ytrag_gui_v3.py</code> or <code>python3 ytrag_web.py</code> in the folder.</p></li>
+    <li><h3>Upload to NotebookLM</h3>
+      <p>When a run finishes, open <code>ytrag-&lt;Channel&gt;\notebooklm</code> and upload the <code>_NotebookLM.txt</code> file to NotebookLM as a source.</p></li>
     <li><h3>Try it without YouTube first</h3>
       <p>Tick <b>Simulation mode</b> to see a full run on a fake channel in a few seconds. Then untick it, paste a channel link and press <b>Start</b>.</p></li>
   </ol>
@@ -90,6 +92,7 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
     <div class="card"><h3>Volumes ready for AI tools</h3><p>Transcripts are cleaned, grouped into the number of volume files you choose (50 suits NotebookLM), and labelled in English.</p></div>
     <div class="card"><h3>Saved where you choose</h3><p>A folder <code>ytrag-&lt;Channel&gt;</code> is created in the location you pick, with the volumes, one file per video and a run report.</p></div>
     <div class="card"><h3>Quick updates</h3><p>Run the same channel again later: only new videos are downloaded, and they are merged with the ones you already have.</p></div>
+    <div class="card"><h3>One file for NotebookLM</h3><p>Every run also writes a single file with all the transcripts, under NotebookLM's limits (500,000 words, 200 MB). A very large channel gets the fewest files that fit. Already have output? Drag the folder onto <code>Make-NotebookLM-file.bat</code>.</p></div>
     <div class="card"><h3>Live progress</h3><p>Videos checked, transcripts saved, failures and time left, plus a log, an issues list and the output files.</p></div>
   </div>
 

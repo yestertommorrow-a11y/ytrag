@@ -67,7 +67,14 @@ jobs:
           }
           taskkill /F /T /PID $p.Id | Out-Null
           if (-not $ok) { throw "browser app did not start" }
-          Write-Host "All three launchers work."
+
+          # 4. NotebookLM launcher: drop a ytrag output folder on it.
+          $env:YTRAG_FAKE_DELAY = "0"
+          python fake_ytrag.py all https://www.youtube.com/@demo --output "$env:RUNNER_TEMP\nlm test" --target-volumes 4 --no-interactive
+          cmd /c Make-NotebookLM-file.bat "$env:RUNNER_TEMP\nlm test" --no-open
+          $nlm = "$env:RUNNER_TEMP\nlm test\ytrag-Demo Channel\notebooklm\Demo Channel_NotebookLM.txt"
+          if (-not (Test-Path -LiteralPath $nlm)) { throw "NotebookLM launcher made no file" }
+          Write-Host "All four launchers work."
 
   browser:
     name: Browser app tests
